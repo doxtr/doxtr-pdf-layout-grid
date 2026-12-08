@@ -1,0 +1,19 @@
+<# GridCN sharp 0pt HUD bracketed container title style (classic replacement). #>
+attach boxed title to top left={xshift=1em, yshift=-\tcboxedtitleheight/2},
+boxed title style={%
+  enhanced,
+  sharp corners,
+  arc=0pt,
+  boxrule=1pt,
+  colframe=#1!85!black,
+  colback=#1,
+  top=2pt,
+  bottom=2pt,
+  left=8pt,
+  right=8pt,
+  overlay={%
+    \draw[#1, line width=1.4pt] ([xshift=-3pt, yshift=3pt]frame.south west) -- ([xshift=-3pt, yshift=-3pt]frame.north west) -- ([xshift=3pt, yshift=-3pt]frame.north west);
+    \draw[#1, line width=1.4pt] ([xshift=3pt, yshift=3pt]frame.south east) -- ([xshift=3pt, yshift=-3pt]frame.north east) -- ([xshift=-3pt, yshift=-3pt]frame.north east);
+  }%
+},
+top=\tcboxedtitleheight/2 + 4pt

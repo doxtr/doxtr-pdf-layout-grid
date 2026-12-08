@@ -1,0 +1,28 @@
+<# GridCN sharp 0pt figure caption style template. #>
+
+\definecolor{ddfigcaptionbg}{rgb}{<< f_conf.caption_background_color_cmyk >>}
+\definecolor{ddfigcaptionfg}{rgb}{<< f_conf.caption_font_color_cmyk >>}
+
+\makeatletter
+\long\def\dd@makecaption@figure#1#2{%
+  \vskip\abovecaptionskip
+  \begin{tcolorbox}[
+    enhanced,
+    frame hidden,
+    sharp corners,
+    arc=0pt,
+    boxrule=0pt,
+    colback=ddfigcaptionbg,
+    coltext=ddfigcaptionfg,
+    boxsep=0pt,
+    left=<< f_conf.caption_padding >>,
+    right=<< f_conf.caption_padding >>,
+    top=<< f_conf.caption_padding >>,
+    bottom=<< f_conf.caption_padding >>,
+    halign=<< f_conf.caption_align >>
+  ]
+  <% if f_conf.caption_font %>\fontspec{<< f_conf.caption_font >>}<% endif %><< f_conf.caption_font_size >>#1: #2
+  \end{tcolorbox}%
+  \vskip\belowcaptionskip
+}
+\makeatother

@@ -1,0 +1,69 @@
+<# GridCN HUD cover page template with sharp corner brackets and pagecolor restoration contract. #>
+
+\definecolor{titlepagecolor}{rgb}{<< doxtr_title_page_color or doxtr_page_bg_cmyk >>}
+
+\makeatletter
+\renewcommand{\sphinxmaketitle}{%
+  \let\sphinxrestorepageanchors\relax
+  \if@twoside\if@openright\cleardoublepage\fi\fi
+  \begin{titlepage}%
+    \thispagestyle{empty}%
+    \pagecolor{titlepagecolor}%
+<% if doxtr_emit_pagecolor %>
+    \AddToHookNext{shipout/after}{\pagecolor{ddpagebackground}}%
+<% endif %>
+    \begin{tikzpicture}[remember picture, overlay]
+<% if doxtr_title_page_background_image %>
+      \node[anchor=center, inner sep=0pt, opacity=<< doxtr_title_page_color_opacity | default('0.45') >>] at (current page.center) {%
+        \includegraphics[width=\paperwidth, height=\paperheight]{<< doxtr_title_page_background_image >>}%
+      };
+<% endif %>
+      %% Subtle GridCN tactical coordinate frame and corner brackets
+      \draw[ddtitlecolor!22!titlepagecolor, line width=0.5pt]
+        ([xshift=14mm, yshift=-14mm]current page.north west) rectangle ([xshift=-14mm, yshift=14mm]current page.south east);
+      %% Top-left bracket
+      \draw[ddsubtitlecolor, line width=2pt]
+        ([xshift=14mm, yshift=-28mm]current page.north west) -- ([xshift=14mm, yshift=-14mm]current page.north west) -- ([xshift=28mm, yshift=-14mm]current page.north west);
+      %% Top-right bracket
+      \draw[ddsubtitlecolor, line width=2pt]
+        ([xshift=-28mm, yshift=-14mm]current page.north east) -- ([xshift=-14mm, yshift=-14mm]current page.north east) -- ([xshift=-14mm, yshift=-28mm]current page.north east);
+      %% Bottom-left bracket
+      \draw[ddtitlecolor!75!titlepagecolor, line width=2pt]
+        ([xshift=14mm, yshift=28mm]current page.south west) -- ([xshift=14mm, yshift=14mm]current page.south west) -- ([xshift=28mm, yshift=14mm]current page.south west);
+      %% Bottom-right bracket
+      \draw[ddtitlecolor!75!titlepagecolor, line width=2pt]
+        ([xshift=-28mm, yshift=14mm]current page.south east) -- ([xshift=-14mm, yshift=14mm]current page.south east) -- ([xshift=-14mm, yshift=28mm]current page.south east);
+<% if doxtr_title_page_top_line %>
+      %% Top laser datum rule
+      \draw[ddsubtitlecolor, line width=1.6pt]
+        ([xshift=18mm, yshift=-36mm]current page.north west) -- ([xshift=-18mm, yshift=-36mm]current page.north east);
+<% endif %>
+    \end{tikzpicture}%
+    \vspace*{2.8cm}
+    \begingroup
+      \raggedright
+      {\usekomafont{releaseversion}%
+        <% if doxtr_show_release | default(true) %>\ifx\py@release\empty\else{\uppercase{\py@release}\releaseinfo}\par\vspace{0.8em}\fi<% endif %>%
+      }%
+      {\usekomafont{title}\@title\par}%
+<% if doxtr_subtitle %>
+      \vspace{0.85em}%
+      \begingroup
+        {\usekomafont{subtitle}<< doxtr_subtitle >>\par}%
+      \endgroup
+<% endif %>
+      \vspace{1.2em}%
+      {\color{ddsubtitlecolor}\rule{0.42\linewidth}{2pt}}%
+      \vfill
+      \begingroup
+        {\usekomafont{author}\@author\par}%
+        \vspace{0.5em}%
+        {\usekomafont{date}\@date\par}%
+      \endgroup
+    \endgroup
+    \vspace*{1.6cm}%
+  \end{titlepage}%
+  \setcounter{footnote}{0}%
+  \let\thanks\relax\let\maketitle\relax\let\sphinxmaketitle\relax%
+}
+\makeatother
